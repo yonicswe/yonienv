@@ -61,8 +61,9 @@ _ssh_2_dev_vm_for_user ()
     fi;
 
     echo -e "${PURPLE}ssh to ${user}${NC}";
-    echo "sshpass -p cycpass ssh cyc@${devvm_ip_address}";
-    sshpass -p cycpass ssh cyc@${devvm_ip_address};
+    echo -e "sshpass -p \'P$tor3VM(y(pass\' ssh cyc@${devvm_ip_address}";
+    #sshpass -p cycpass ssh cyc@${devvm_ip_address};
+    sshpass -p 'P$tor3VM(y(pass' ssh cyc@${devvm_ip_address};
     return 0;
 }
 
