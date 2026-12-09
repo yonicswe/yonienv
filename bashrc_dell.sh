@@ -387,6 +387,7 @@ dellpnvmettagsupdate ()
     tttt;
 }
 
+alias dddtags='dellcyclonetagsupdate'
 dellcyclonetagsupdate ()
 {
     local sed_cyclone_folder=;
@@ -418,9 +419,10 @@ dellcyclonetagsupdate ()
     fi;
 
     # whiptail --checklist "subject" hight width num-of-items
-    build_choices=($(whiptail --checklist "cyclone tags" 15 30 9\
+    build_choices=($(whiptail --checklist "cyclone tags" 15 30 10\
                    nt-nvmeof-frontend "" on \
                    cyc_core "" on  \
+                   sym "" off  \
                    xios "" off  \
                    pm "" off  \
                    dp "" off  \
@@ -459,6 +461,13 @@ dellcyclonetagsupdate ()
         #\cp tags.vim ${dst_folder};
     fi;
     ######################################################################################
+    if [[ ${build_choices[@]} =~ cyc_core && ${build_choices[@]} =~ sym ]] ; then
+        dst_folder=source/cyc_core;
+        #echo 'includeTagdir+=(cyc_platform/src/sym/include/)' >> ${dst_folder}/tagme.sh
+        echo 'includeTagdir+=(cyc_platform/src/sym_be/)' >> ${dst_folder}/tagme.sh
+        echo 'includeTagdir+=(cyc_platform/src/sym/)' >> ${dst_folder}/tagme.sh
+    fi;
+    ######################################################################################
     if [[ ${build_choices[@]} =~ cyc_core && ${build_choices[@]} =~ xios ]] ; then
         dst_folder=source/cyc_core;
         #echo -e "${BLUE}Tagging ${dst_folder}${NC}";
@@ -479,6 +488,15 @@ dellcyclonetagsupdate ()
         dst_folder=source/cyc_core;
         #echo -e "${BLUE}Tagging ${dst_folder}${NC}";
         #\cp ${yonienv}/dell-tags/tagme-cyc_core.sh ${dst_folder}/tagme.sh;
+        if [ -d source/cyc_core/dp_common ] ; then
+            echo 'includeTagdir+=(cyc_core/dp_common/)' >> ${dst_folder}/tagme.sh
+        else
+            echo -e "${RED}you asked for dp but cyc_core/dp_common is missing you need to build the pdr to get it${NC}"
+            ask_user_default_no "continue ?"
+            if [ $? -eq 0 ] ; then
+                return;
+            fi;
+        fi;
         echo 'includeTagdir+=(cyc_app/cyclone/datapath_api/)' >> ${dst_folder}/tagme.sh
         echo 'includeTagdir+=(cyc_app/cyclone/include/)' >> ${dst_folder}/tagme.sh
         echo 'includeTagdir+=(cyc_app/cyclone/system/)' >> ${dst_folder}/tagme.sh
