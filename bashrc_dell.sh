@@ -2603,6 +2603,8 @@ dellclusterinstallibid-with-autoinstall ()
 _usage_dellclusterinstallimage_with_autoinstall ()
 {
     echo "dellclusterinstallimage-with-autoinstall <image file> <cluster> [feature-flag]";
+    echo "if an image is missing you need to create with make cyclone-image flavor=RETAIL"
+    echo "or use dellcyclonebuild and choose cyclone-image"
 }
 
 dellclusterinstallimage-with-autoinstall ()
